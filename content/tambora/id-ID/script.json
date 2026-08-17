@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "title": "Letusan Tambora: Ketika Bencana Lokal Mengubah Cuaca Dunia",
+  "sourceLanguage": "id",
+  "language": "Indonesian",
+  "locale": "id-ID",
+  "voiceoverLanguage": "Indonesian",
+  "onScreenLanguage": "Indonesian",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "targetDurationSeconds": {
+    "min": 45,
+    "max": 60
+  },
+  "beats": [
+    {
+      "id": 1,
+      "name": "Gunung yang mengubah dunia",
+      "purpose": "Hook skala bencana",
+      "spokenText": "Bayangkan sebuah gunung di Sumbawa yang, dalam satu letusan, mengubah bukan hanya lanskap Indonesia, tetapi juga meninggalkan jejak pada cuaca dunia.",
+      "anchorWords": ["Sumbawa", "cuaca dunia"],
+      "estimatedDurationSeconds": 6
+    },
+    {
+      "id": 2,
+      "name": "Puncak letusan 1815",
+      "purpose": "Identifikasi dan waktu kejadian",
+      "spokenText": "Gunung itu adalah Tambora. Pada April 1815, letusannya mencapai puncak pada 10 April—salah satu letusan gunung berapi terbesar yang pernah tercatat.",
+      "anchorWords": ["Tambora", "1815", "10 April"],
+      "estimatedDurationSeconds": 8
+    },
+    {
+      "id": 3,
+      "name": "VEI 7",
+      "purpose": "Kekuatan letusan",
+      "spokenText": "Ledakan ini masuk kategori VEI 7. Abu dan material vulkanik terlontar sangat tinggi, sementara aliran piroklastik menghancurkan wilayah di sekitar gunung.",
+      "anchorWords": ["VEI 7", "aliran piroklastik"],
+      "estimatedDurationSeconds": 7
+    },
+    {
+      "id": 4,
+      "name": "Puncak yang runtuh",
+      "purpose": "Perubahan bentuk gunung",
+      "spokenText": "Sebelum letusan, Tambora diperkirakan setinggi sekitar 4.300 meter. Setelah puncaknya runtuh, ketinggiannya tinggal kurang dari 3.000 meter.",
+      "anchorWords": ["4.300 meter", "kurang dari 3.000 meter"],
+      "estimatedDurationSeconds": 7
+    },
+    {
+      "id": 5,
+      "name": "Korban yang terus bertambah",
+      "purpose": "Korban dan dampak kemanusiaan",
+      "spokenText": "Korban langsung diperkirakan sekitar sebelas ribu jiwa. Kelaparan dan kekurangan pangan setelahnya membuat total korban diperkirakan melampaui seratus ribu.",
+      "anchorWords": ["sebelas ribu", "seratus ribu"],
+      "estimatedDurationSeconds": 8
+    },
+    {
+      "id": 6,
+      "name": "Tahun Tanpa Musim Panas",
+      "purpose": "Dampak iklim global",
+      "spokenText": "Partikel vulkanik di atmosfer mendinginkan belahan Bumi Utara. Tahun 1816 kemudian dikenal sebagai Tahun Tanpa Musim Panas, ditandai gagal panen dan cuaca ekstrem.",
+      "anchorWords": ["belahan Bumi Utara", "Tahun Tanpa Musim Panas"],
+      "estimatedDurationSeconds": 9
+    },
+    {
+      "id": 7,
+      "name": "Dampak global",
+      "purpose": "Closing reflection",
+      "spokenText": "Tambora membuktikan bahwa bencana lokal bisa berdampak global. Di Sumbawa, sebuah gunung runtuh. Di dunia, cuaca dan kehidupan manusia ikut berubah.",
+      "anchorWords": ["dampak global", "kehidupan manusia"],
+      "estimatedDurationSeconds": 7
+    }
+  ],
+  "factCheckSources": [
+    "https://www.nesdis.noaa.gov/news/day-history-mount-tambora-explosively-erupts-1815"
+  ]
+}

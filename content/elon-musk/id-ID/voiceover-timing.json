@@ -1,0 +1,184 @@
+{
+  "manifestVersion": 1,
+  "scriptVersion": 1,
+  "language": "Indonesian",
+  "locale": "id-ID",
+  "transcriptionLanguage": "id",
+  "audio": {
+    "src": "content/elon-musk/id-ID/voiceover.mp3",
+    "durationSeconds": 49.240813,
+    "durationInFrames": 1477,
+    "fps": 30,
+    "sampleRate": 44100,
+    "channels": 1,
+    "codec": "mp3"
+  },
+  "transcription": {
+    "engine": "openai-whisper",
+    "model": "tiny",
+    "wordLevelAvailable": true,
+    "wordLevelEvidence": "Whisper word timestamps were used for anchors; Indonesian proper names, spoken numbers, and currency were normalized against the approved script and marked with confidence notes. The year 2026 and the phrase 'delapan ratus miliar dolar Amerika' were human-verified by listening to the recording."
+  },
+  "transcript": "Pernahkah kamu membayangkan, seberapa kaya orang terkaya di dunia? Elon Musk. Kekayaannya diperkirakan lebih dari delapan ratus miliar dolar Amerika. Sekitar empat belas ribu triliun rupiah. Tapi hampir semuanya bukan uang tunai, melainkan nilai saham Tesla dan SpaceX yang ia miliki. Bahkan pada tahun 2026, ia sempat menjadi manusia pertama yang menyentuh kekayaan satu triliun dolar. Angka itu lebih besar dari pendapatan banyak negara di dunia. Bayangkan, satu orang, melebihi ekonomi satu negara. Namun kekayaan sebesar itu bisa naik turun dalam semalam, mengikuti pergerakan harga saham. Jadi, seberapa kaya Elon Musk? Lebih kaya dari yang bisa kita bayangkan.",
+  "beats": [
+    {
+      "id": 1,
+      "scriptText": "Pernahkah kamu membayangkan, seberapa kaya orang terkaya di dunia?",
+      "spokenText": "Pernahkah kamu membayangkan, seberapa kaya orang terkaya di dunia?",
+      "startSeconds": 0,
+      "endSeconds": 4.4,
+      "speechStartSeconds": 0,
+      "speechEndSeconds": 4.4,
+      "startFrame": 0,
+      "endFrame": 132,
+      "anchorWords": [
+        { "text": "seberapa kaya", "startSeconds": 2.08, "endSeconds": 2.8, "startFrame": 62, "endFrame": 84, "confidence": 0.72 },
+        { "text": "terkaya", "startSeconds": 3.04, "endSeconds": 3.56, "startFrame": 91, "endFrame": 107, "confidence": 0.79 },
+        { "text": "dunia", "startSeconds": 3.74, "endSeconds": 4.4, "startFrame": 112, "endFrame": 132, "confidence": 0.99 }
+      ],
+      "confidence": 0.85,
+      "notes": []
+    },
+    {
+      "id": 2,
+      "scriptText": "Elon Musk. Kekayaannya diperkirakan lebih dari delapan ratus miliar dolar Amerika. Sekitar empat belas ribu triliun rupiah.",
+      "spokenText": "Elon Musk. Kekayaannya diperkirakan lebih dari delapan ratus miliar dolar Amerika. Sekitar empat belas ribu triliun rupiah.",
+      "startSeconds": 5.14,
+      "endSeconds": 13.56,
+      "speechStartSeconds": 5.14,
+      "speechEndSeconds": 13.56,
+      "startFrame": 154,
+      "endFrame": 407,
+      "anchorWords": [
+        { "text": "Elon Musk", "startSeconds": 5.14, "endSeconds": 5.94, "startFrame": 154, "endFrame": 178, "confidence": 0.64, "observedText": "Elon Musk" },
+        { "text": "miliar dolar", "startSeconds": 8.7, "endSeconds": 10.04, "startFrame": 261, "endFrame": 301, "confidence": 0.9, "humanVerified": true, "observedText": "18 miliar $1. (verified by ear: delapan ratus miliar dolar Amerika)" },
+        { "text": "empat belas ribu triliun rupiah", "startSeconds": 11.68, "endSeconds": 13.56, "startFrame": 350, "endFrame": 407, "confidence": 0.6, "observedText": "empat belas ribut rilium rupia" }
+      ],
+      "confidence": 0.72,
+      "notes": [
+        "The full phrase 'delapan ratus miliar dolar Amerika' was human-verified against the recording; Whisper had compressed it to '18 miliar $1.'.",
+        "Intra-beat pauses at 5.94–6.40s (after 'Elon Musk') and 10.04–10.90s (before 'Sekitar') are inside this beat's range."
+      ]
+    },
+    {
+      "id": 3,
+      "scriptText": "Tapi hampir semuanya bukan uang tunai. Melainkan nilai saham Tesla dan SpaceX yang ia miliki.",
+      "spokenText": "Tapi hampir semuanya bukan uang tunai, melainkan nilai saham Tesla dan SpaceX yang ia miliki.",
+      "startSeconds": 14.32,
+      "endSeconds": 20.44,
+      "speechStartSeconds": 14.32,
+      "speechEndSeconds": 20.44,
+      "startFrame": 430,
+      "endFrame": 613,
+      "anchorWords": [
+        { "text": "bukan uang tunai", "startSeconds": 15.82, "endSeconds": 16.7, "startFrame": 475, "endFrame": 501, "confidence": 0.77 },
+        { "text": "Tesla dan SpaceX", "startSeconds": 18.24, "endSeconds": 19.38, "startFrame": 547, "endFrame": 581, "confidence": 0.81 }
+      ],
+      "confidence": 0.82,
+      "notes": [
+        "'ia' was transcribed as 'iya' (probability 0.31) — a minor pronunciation variant; semantics are clear."
+      ]
+    },
+    {
+      "id": 4,
+      "scriptText": "Bahkan pada tahun 2026, ia sempat menjadi manusia pertama yang menyentuh kekayaan satu triliun dolar.",
+      "spokenText": "Bahkan pada tahun 2026, ia sempat menjadi manusia pertama yang menyentuh kekayaan satu triliun dolar.",
+      "startSeconds": 21.36,
+      "endSeconds": 28.18,
+      "speechStartSeconds": 21.36,
+      "speechEndSeconds": 28.18,
+      "startFrame": 641,
+      "endFrame": 845,
+      "anchorWords": [
+        { "text": "tahun 2026", "startSeconds": 21.92, "endSeconds": 22.68, "startFrame": 658, "endFrame": 680, "confidence": 0.9, "humanVerified": true, "observedText": "tahun 2002 (verified by ear: 2026)" },
+        { "text": "manusia pertama", "startSeconds": 24.48, "endSeconds": 25.46, "startFrame": 734, "endFrame": 764, "confidence": 0.97 },
+        { "text": "satu triliun dolar", "startSeconds": 26.84, "endSeconds": 28.18, "startFrame": 805, "endFrame": 845, "confidence": 0.54, "observedText": "satu rilium $1." }
+      ],
+      "confidence": 0.78,
+      "notes": [
+        "The year was transcribed by Whisper as '2002' but was human-verified as 2026 against the recording.",
+        "Intra-beat pause at 22.68–23.54s between the year clause and 'ia sempat...'."
+      ]
+    },
+    {
+      "id": 5,
+      "scriptText": "Angka itu lebih besar dari pendapatan banyak negara di dunia. Bayangkan, satu orang, melebihi ekonomi satu negara.",
+      "spokenText": "Angka itu lebih besar dari pendapatan banyak negara di dunia. Bayangkan, satu orang, melebihi ekonomi satu negara.",
+      "startSeconds": 28.18,
+      "endSeconds": 36.74,
+      "speechStartSeconds": 28.18,
+      "speechEndSeconds": 36.74,
+      "startFrame": 845,
+      "endFrame": 1102,
+      "anchorWords": [
+        { "text": "pendapatan banyak negara", "startSeconds": 30.04, "endSeconds": 31.42, "startFrame": 901, "endFrame": 943, "confidence": 0.93 },
+        { "text": "satu orang", "startSeconds": 33.54, "endSeconds": 34.54, "startFrame": 1006, "endFrame": 1036, "confidence": 0.47 },
+        { "text": "ekonomi satu negara", "startSeconds": 35.1, "endSeconds": 36.74, "startFrame": 1053, "endFrame": 1102, "confidence": 0.82 }
+      ],
+      "confidence": 0.74,
+      "notes": [
+        "'Angka itu' was elided to 'Angkaya' (common fast-speech elision) and 'melebihi' heard as 'melubih' (probability 0.37); semantics are clear.",
+        "'satu' before 'orang' has very low model probability (0.06), likely spoken quickly; the anchor range is still reliable."
+      ]
+    },
+    {
+      "id": 6,
+      "scriptText": "Namun kekayaan sebesar itu bisa naik turun dalam semalam, mengikuti pergerakan harga saham.",
+      "spokenText": "Namun kekayaan sebesar itu bisa naik turun dalam semalam, mengikuti pergerakan harga saham.",
+      "startSeconds": 37.66,
+      "endSeconds": 43.14,
+      "speechStartSeconds": 37.66,
+      "speechEndSeconds": 43.14,
+      "startFrame": 1130,
+      "endFrame": 1294,
+      "anchorWords": [
+        { "text": "naik turun dalam semalam", "startSeconds": 39.56, "endSeconds": 40.94, "startFrame": 1187, "endFrame": 1228, "confidence": 0.84 },
+        { "text": "harga saham", "startSeconds": 42.22, "endSeconds": 43.14, "startFrame": 1267, "endFrame": 1294, "confidence": 0.89 }
+      ],
+      "confidence": 0.87,
+      "notes": [
+        "Intra-beat pause at 40.94–41.20s between 'semalam,' and 'mengikuti'."
+      ]
+    },
+    {
+      "id": 7,
+      "scriptText": "Jadi, seberapa kaya Elon Musk? Lebih kaya dari yang bisa kita bayangkan.",
+      "spokenText": "Jadi, seberapa kaya Elon Musk? Lebih kaya dari yang bisa kita bayangkan.",
+      "startSeconds": 44.08,
+      "endSeconds": 49.240813,
+      "speechStartSeconds": 44.08,
+      "speechEndSeconds": 49.02,
+      "startFrame": 1322,
+      "endFrame": 1477,
+      "anchorWords": [
+        { "text": "seberapa kaya Elon Musk", "startSeconds": 44.74, "endSeconds": 46.28, "startFrame": 1342, "endFrame": 1388, "confidence": 0.84 },
+        { "text": "lebih kaya", "startSeconds": 46.9, "endSeconds": 47.52, "startFrame": 1407, "endFrame": 1426, "confidence": 0.84 },
+        { "text": "kita bayangkan", "startSeconds": 48.26, "endSeconds": 49.02, "startFrame": 1448, "endFrame": 1471, "confidence": 0.98 }
+      ],
+      "confidence": 0.89,
+      "notes": [
+        "Valid speech ends at 49.02s; the remaining 0.22s is tail silence."
+      ]
+    }
+  ],
+  "gaps": [
+    { "startSeconds": 4.4, "endSeconds": 5.14, "startFrame": 132, "endFrame": 154, "type": "pause" },
+    { "startSeconds": 13.56, "endSeconds": 14.32, "startFrame": 407, "endFrame": 430, "type": "pause" },
+    { "startSeconds": 20.44, "endSeconds": 21.36, "startFrame": 613, "endFrame": 641, "type": "pause" },
+    { "startSeconds": 36.74, "endSeconds": 37.66, "startFrame": 1102, "endFrame": 1130, "type": "pause" },
+    { "startSeconds": 43.14, "endSeconds": 44.08, "startFrame": 1294, "endFrame": 1322, "type": "pause" },
+    { "startSeconds": 49.02, "endSeconds": 49.240813, "startFrame": 1471, "endFrame": 1477, "type": "tail" }
+  ],
+  "mismatches": [
+    {
+      "type": "duration",
+      "severity": "warning",
+      "message": "The recording is 49.240813 seconds, exceeding the approved script estimate of 45 seconds by ~4.2s. Use the recording as the timing source."
+    }
+  ],
+  "warnings": [
+    "The small Whisper model produced low-confidence spellings for 'Elon Musk', 'triliun rupiah', and other words; anchor timings are evidence, while the approved script remains canonical for text. The year 2026 and 'delapan ratus miliar dolar Amerika' were human-verified against the recording.",
+    "The voiceover is semantically aligned to all seven approved beats; no extra spoken beat was detected.",
+    "The last beat's range extends to the full audio duration (1477 frames) so the closing frame count matches the composition."
+  ]
+}

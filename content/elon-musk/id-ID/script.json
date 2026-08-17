@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "title": "Seberapa Kaya Elon Musk?",
+  "topic": "How Rich is Elon Musk",
+  "sourceLanguage": "id",
+  "language": "Indonesian",
+  "locale": "id-ID",
+  "voiceoverLanguage": "Indonesian",
+  "onScreenLanguage": "Indonesian",
+  "audience": "Indonesian-speaking viewers on short-form social video",
+  "format": { "width": 1080, "height": 1920, "fps": 30 },
+  "targetDurationSeconds": 45,
+  "tone": "cinematic, informative, emotionally engaging",
+  "editorialPremise": "Kisah ini membangun dari rasa penasaran menuju angka yang mencengangkan, lalu membuka selubungnya: kekayaan itu nyata di atas kertas, tetapi berakar pada saham, bukan uang tunai — dan bisa berubah dalam semalam.",
+  "beats": [
+    {
+      "id": 1,
+      "name": "Pembuka: rasa penasaran",
+      "purpose": "Hook — membuka rasa penasaran penonton",
+      "spokenText": "Pernahkah kamu membayangkan, seberapa kaya orang terkaya di dunia?",
+      "anchorWords": ["seberapa kaya", "orang terkaya"],
+      "estimatedDurationSeconds": 4.5
+    },
+    {
+      "id": 2,
+      "name": "Angka: nominal kekayaan",
+      "purpose": "Memperkenalkan nama dan nominal kekayaan",
+      "spokenText": "Elon Musk. Kekayaannya diperkirakan lebih dari delapan ratus miliar dolar Amerika. Sekitar empat belas ribu triliun rupiah.",
+      "anchorWords": ["Elon Musk", "delapan ratus miliar dolar", "empat belas ribu triliun rupiah"],
+      "estimatedDurationSeconds": 8.0
+    },
+    {
+      "id": 3,
+      "name": "Sumber kekayaan",
+      "purpose": "Menjelaskan bahwa kekayaan berasal dari saham, bukan uang tunai",
+      "spokenText": "Tapi hampir semuanya bukan uang tunai. Melainkan nilai saham Tesla dan SpaceX yang ia miliki.",
+      "anchorWords": ["bukan uang tunai", "saham Tesla dan SpaceX"],
+      "estimatedDurationSeconds": 6.5
+    },
+    {
+      "id": 4,
+      "name": "Momen bersejarah",
+      "purpose": "Menampilkan momen manusia pertama yang menyentuh kekayaan satu triliun dolar",
+      "spokenText": "Bahkan pada tahun 2026, ia sempat menjadi manusia pertama yang menyentuh kekayaan satu triliun dolar.",
+      "anchorWords": ["2026", "manusia pertama", "satu triliun dolar"],
+      "estimatedDurationSeconds": 7.0
+    },
+    {
+      "id": 5,
+      "name": "Perbandingan dengan negara",
+      "purpose": "Membandingkan skala kekayaan pribadi dengan ekonomi sebuah negara",
+      "spokenText": "Angka itu lebih besar dari pendapatan banyak negara di dunia. Bayangkan, satu orang, melebihi ekonomi satu negara.",
+      "anchorWords": ["lebih besar dari pendapatan negara", "satu orang"],
+      "estimatedDurationSeconds": 6.0
+    },
+    {
+      "id": 6,
+      "name": "Kekayaan yang fluktuatif",
+      "purpose": "Mengungkap bahwa kekayaan bisa naik turun drastis mengikuti saham",
+      "spokenText": "Namun kekayaan sebesar itu bisa naik turun dalam semalam, mengikuti pergerakan harga saham.",
+      "anchorWords": ["naik turun dalam semalam", "harga saham"],
+      "estimatedDurationSeconds": 6.0
+    },
+    {
+      "id": 7,
+      "name": "Penutup",
+      "purpose": "Menutup dengan jawaban yang membangkitkan takjub",
+      "spokenText": "Jadi, seberapa kaya Elon Musk? Lebih kaya dari yang bisa kita bayangkan.",
+      "anchorWords": ["seberapa kaya Elon Musk", "lebih kaya"],
+      "estimatedDurationSeconds": 5.5
+    }
+  ],
+  "factsToVerify": [
+    "Angka pasti kekayaan sangat fluktuatif (Forbes real-time Agustus 2026 ≈ 864 miliar dolar; sumber lain 817–890 miliar dolar). Frasa aman yang dipakai: lebih dari delapan ratus miliar dolar.",
+    "Konversi rupiah: ±800 miliar USD × 17.828 IDR/USD (kurs saat video dibuat) ≈ 14,26 ribu triliun rupiah.",
+    "Klaim manusia pertama yang menyentuh satu triliun dolar (2026) berasal dari laporan Forbes pasca-IPO publik SpaceX.",
+    "Perbandingan dengan pendapatan negara adalah gambaran umum berbasis PDB nominal, bukan statistik presisi."
+  ]
+}

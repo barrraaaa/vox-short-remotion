@@ -1,25 +1,1450 @@
-import { CalculateMetadataFunction, Composition } from "remotion";
+import { Composition } from "remotion";
+import {
+  MASTER_DURATION_IN_FRAMES,
+  MasterVideo,
+  type MasterVideoProps,
+} from "./MasterVideo";
+import {
+  MASTER_ID_DURATION_IN_FRAMES,
+  MasterVideoId,
+  type MasterVideoIdProps,
+} from "./MasterVideoId";
+import { SceneOne, type SceneOneProps } from "./scenes/SceneOne";
+import { SceneTwo, type SceneTwoProps } from "./scenes/SceneTwo";
+import { TamboraScene01Id, type TamboraScene01IdProps } from "./scenes/TamboraScene01Id";
+import { TamboraScene02Id, type TamboraScene02IdProps } from "./scenes/TamboraScene02Id";
+import { TamboraScene03Id, type TamboraScene03IdProps } from "./scenes/TamboraScene03Id";
+import { TamboraScene04Id, type TamboraScene04IdProps } from "./scenes/TamboraScene04Id";
+import { TamboraScene05Id, type TamboraScene05IdProps } from "./scenes/TamboraScene05Id";
+import { TamboraScene06Id, type TamboraScene06IdProps } from "./scenes/TamboraScene06Id";
+import { TamboraScene07Id, type TamboraScene07IdProps } from "./scenes/TamboraScene07Id";
+import { ElonMuskMasterId, type ElonMuskMasterIdProps, ELON_MASTER_ID_DURATION_IN_FRAMES } from "./ElonMuskMasterId";
+import { ElonMuskScene01Id, type ElonMuskScene01IdProps, ElonMuskScene01IdSchema } from "./scenes/ElonMuskScene01Id";
+import { ElonMuskScene02Id, type ElonMuskScene02IdProps, ElonMuskScene02IdSchema } from "./scenes/ElonMuskScene02Id";
+import { ElonMuskScene03Id, type ElonMuskScene03IdProps, ElonMuskScene03IdSchema } from "./scenes/ElonMuskScene03Id";
+import { ElonMuskScene04Id, type ElonMuskScene04IdProps, ElonMuskScene04IdSchema } from "./scenes/ElonMuskScene04Id";
+import { ElonMuskScene05Id, type ElonMuskScene05IdProps, ElonMuskScene05IdSchema } from "./scenes/ElonMuskScene05Id";
+import { ElonMuskScene06Id, type ElonMuskScene06IdProps, ElonMuskScene06IdSchema } from "./scenes/ElonMuskScene06Id";
+import { ElonMuskScene07Id, type ElonMuskScene07IdProps, ElonMuskScene07IdSchema } from "./scenes/ElonMuskScene07Id";
 
-type Props = {};
+const FPS = 30;
+const WIDTH = 1920;
+const HEIGHT = 1080;
 
-const calculateMetadata: CalculateMetadataFunction<Props> = () => {
-  return {};
-};
+// Portrait Tambora format (storyboard §Locked visual system).
+const ID_WIDTH = 1080;
+const ID_HEIGHT = 1920;
 
+/**
+ * Register a <Composition> per scene. To add a new scene:
+ * 1. Create `src/scenes/SceneN.tsx` that renders <Scene>.
+ * 2. Add a <Composition> below.
+ *
+ * IMPORTANT: every prop a scene exposes must also be present in its inline
+ * `defaultProps` — Remotion Studio only shows props that exist there, so
+ * omitting a prop makes that layer's position/scale/timing uneditable.
+ */
 export const MyComposition = () => {
   return (
-    <Composition
-      id="MyComp"
-      component={MyComponent}
-      durationInFrames={60}
-      fps={30}
-      width={1280}
-      height={720}
-      calculateMetadata={calculateMetadata}
-    />
-  );
-};
+    <>
+      <Composition
+        id="SceneOne"
+        component={SceneOne}
+        durationInFrames={150}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+        defaultProps={{
+          headline: "Build scenes, not slides",
+          subheadline: "A reusable Remotion scene pattern",
+          accentColor: "#7c5cff",
+        } satisfies SceneOneProps}
+      />
+      <Composition
+        id="SceneTwo"
+        component={SceneTwo}
+        durationInFrames={120}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+        defaultProps={{
+          headline: "Same pattern, new scene",
+          accentColor: "#22d3a7",
+        } satisfies SceneTwoProps}
+      />
+      {/* Master timeline: every scene, sequenced with crossfade transitions. */}
+      <Composition
+        id="MasterVideo"
+        component={MasterVideo}
+        durationInFrames={MASTER_DURATION_IN_FRAMES}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+        defaultProps={{
+          sceneOneProps: {
+            headline: "Build scenes, not slides",
+            subheadline: "A reusable Remotion scene pattern",
+            accentColor: "#7c5cff",
+          },
+          sceneTwoProps: {
+            headline: "Same pattern, new scene",
+            accentColor: "#22d3a7",
+          },
+        } satisfies MasterVideoProps}
+      />
 
-export const MyComponent: React.FC<Props> = () => {
-  return null;
+      {/* ── Tambora (id-ID) dedicated scene compositions ─────────────────── */}
+
+      <Composition
+        id="TamboraScene01Id"
+        component={TamboraScene01Id}
+        durationInFrames={323}
+        fps={FPS}
+        width={ID_WIDTH}
+        height={ID_HEIGHT}
+        defaultProps={{
+          locale: "id-ID",
+          language: "Indonesian",
+          backgroundZ: 0,
+          midgroundZ: 1,
+          textZ: 2,
+          foregroundZ: 3,
+          mapParallax: 0.35,
+          mountainParallax: 0.5,
+          plumeParallax: 0.75,
+          ringsParallax: 0.25,
+          textParallax: 0.35,
+          underlineParallax: 0.5,
+          copyPhraseOne: "Bayangkan sebuah gunung di Sumbawa",
+          copyPhraseTwo: "cuaca dunia",
+          sumbawaMapX: 0,
+          sumbawaMapY: 430,
+          sumbawaMapScale: 0.86,
+          sumbawaMapOpacity: 0.92,
+          mountainX: 0,
+          mountainY: 30,
+          mountainScale: 0.88,
+          strokeOffsetX: -16,
+          plumeY: -300,
+          plumeScale: 0.9,
+          plumeOpacity: 0.86,
+          plumeLayers: 2,
+          plumeParticleDensity: 0.55,
+          ringsY: -60,
+          ringsOpacity: 0.22,
+          phraseOneY: -560,
+          phraseTwoY: 600,
+          flickerStartFrame: 315,
+        } satisfies TamboraScene01IdProps}
+      />
+
+      <Composition
+        id="TamboraScene02Id"
+        component={TamboraScene02Id}
+        durationInFrames={362}
+        fps={FPS}
+        width={ID_WIDTH}
+        height={ID_HEIGHT}
+        defaultProps={{
+          locale: "id-ID",
+          language: "Indonesian",
+          backgroundZ: 0,
+          midgroundZ: 1,
+          textZ: 2,
+          foregroundZ: 3,
+          mapParallax: 0.45,
+          pinParallax: 0.6,
+          cardParallax: 1,
+          nameParallax: 0.3,
+          yearParallax: 0.5,
+          dateParallax: 0.55,
+          underlineParallax: 0.6,
+          copyName: "TAMBORA",
+          copyYear: "1815",
+          copyDate: "10 APRIL",
+          mapX: 0,
+          mapY: 40,
+          mapScale: 0.96,
+          mapRotation: -2,
+          mapOpacity: 0.96,
+          pinX: 110,
+          pinY: -80,
+          cardX: 0,
+          cardY: 500,
+          cardScale: 0.88,
+          cardRotation: -3,
+          yearY: 430,
+          dateY: 530,
+          flickerStartFrame: 350,
+        } satisfies TamboraScene02IdProps}
+      />
+
+      <Composition
+        id="TamboraScene03Id"
+        component={TamboraScene03Id}
+        durationInFrames={358}
+        fps={FPS}
+        width={ID_WIDTH}
+        height={ID_HEIGHT}
+        defaultProps={{
+          locale: "id-ID",
+          language: "Indonesian",
+          backgroundZ: 0,
+          midgroundZ: 1,
+          textZ: 2,
+          foregroundZ: 3,
+          scaleParallax: 0.3,
+          volcanoParallax: 0.5,
+          flowParallax: 0.7,
+          headlineParallax: 0.35,
+          chipParallax: 0.8,
+          copyHeadline: "VEI 7",
+          copyChip: "SKALA LEDAKAN VULKANIK",
+          scaleX: 280,
+          scaleY: -40,
+          headlineX: -230,
+          headlineY: -420,
+          headlineRotation: -4,
+          volcanoX: 0,
+          volcanoY: 110,
+          chipX: 170,
+          chipY: -340,
+          impactStartFrame: 78,
+        } satisfies TamboraScene03IdProps}
+      />
+
+      <Composition
+        id="TamboraScene04Id"
+        component={TamboraScene04Id}
+        durationInFrames={299}
+        fps={FPS}
+        width={ID_WIDTH}
+        height={ID_HEIGHT}
+        defaultProps={{
+          locale: "id-ID",
+          language: "Indonesian",
+          backgroundZ: 0,
+          midgroundZ: 1,
+          textZ: 2,
+          foregroundZ: 3,
+          tallParallax: 0.5,
+          craterParallax: 0.6,
+          bracketParallax: 0.4,
+          slashParallax: 0.8,
+          labelParallax: 0.35,
+          copyTall: "4.300 METER",
+          copyShortPrefix: "KURANG DARI",
+          copyShortNumber: "3.000 METER",
+          tallX: 0,
+          tallY: 200,
+          tallScale: 0.84,
+          craterX: 0,
+          craterY: 350,
+          craterScale: 0.86,
+          tallLabelY: -560,
+          shortPrefixY: 560,
+          shortNumberY: 650,
+          slashStartFrame: 185,
+        } satisfies TamboraScene04IdProps}
+      />
+
+      <Composition
+        id="TamboraScene05Id"
+        component={TamboraScene05Id}
+        durationInFrames={339}
+        fps={FPS}
+        width={ID_WIDTH}
+        height={ID_HEIGHT}
+        defaultProps={{
+          locale: "id-ID",
+          language: "Indonesian",
+          backgroundZ: 0,
+          midgroundZ: 1,
+          textZ: 2,
+          foregroundZ: 3,
+          settlementParallax: 0.5,
+          rowsParallax: 0.6,
+          dotsParallax: 0.65,
+          counterParallax: 0.3,
+          totalParallax: 0.4,
+          lineParallax: 0.7,
+          stripParallax: 0.85,
+          copyTotal: "LEBIH DARI 100.000",
+          settlementX: 0,
+          settlementY: 300,
+          settlementScale: 0.9,
+          settlementOpacity: 0.72,
+          counterY: -170,
+          totalY: 70,
+          stripY: 640,
+          dotsStartFrame: 245,
+          vignetteStartFrame: 290,
+        } satisfies TamboraScene05IdProps}
+      />
+
+      <Composition
+        id="TamboraScene06Id"
+        component={TamboraScene06Id}
+        durationInFrames={402}
+        fps={FPS}
+        width={ID_WIDTH}
+        height={ID_HEIGHT}
+        defaultProps={{
+          locale: "id-ID",
+          language: "Indonesian",
+          backgroundZ: 0,
+          midgroundZ: 1,
+          textZ: 2,
+          foregroundZ: 3,
+          globeParallax: 0.45,
+          ashParallax: 0.7,
+          calendarParallax: 0.95,
+          tempLineParallax: 1,
+          labelParallax: 0.3,
+          climateParallax: 0.4,
+          copyLabel: "BELAHAN BUMI UTARA",
+          copyClimate: "TAHUN TANPA MUSIM PANAS",
+          globeX: 0,
+          globeY: -50,
+          globeScale: 0.94,
+          globeOpacity: 0.94,
+          ashY: -260,
+          ashOpacity: 0.34,
+          calendarY: 420,
+          climateTextY: 650,
+          tempLineY: 590,
+          tempLineStartFrame: 280,
+        } satisfies TamboraScene06IdProps}
+      />
+
+      <Composition
+        id="TamboraScene07Id"
+        component={TamboraScene07Id}
+        durationInFrames={321}
+        fps={FPS}
+        width={ID_WIDTH}
+        height={ID_HEIGHT}
+        defaultProps={{
+          locale: "id-ID",
+          language: "Indonesian",
+          backgroundZ: 0,
+          midgroundZ: 1,
+          textZ: 2,
+          foregroundZ: 3,
+          mapParallax: 0.4,
+          arcParallax: 0.5,
+          locatorParallax: 0.6,
+          textParallax: 0.4,
+          copyLocal: "BENCANA LOKAL",
+          copyGlobal: "DAMPAK GLOBAL",
+          copyClosingLine1: "Di Sumbawa, sebuah gunung runtuh.",
+          copyClosingLine2: "Di dunia, cuaca dan kehidupan manusia ikut berubah.",
+          mapY: 0,
+          mapOpacity: 0.82,
+          localTextY: -400,
+          globalTextY: -250,
+          closingTextY: 250,
+          locatorX: -40,
+          locatorY: 150,
+          veilStartFrame: 130,
+          closingFadeStartFrame: 299,
+        } satisfies TamboraScene07IdProps}
+      />
+
+      {/* Tambora master timeline — hard cuts, baked VO, 2404 frames. */}
+      <Composition
+        id="MasterVideoId"
+        component={MasterVideoId}
+        durationInFrames={MASTER_ID_DURATION_IN_FRAMES}
+        fps={FPS}
+        width={ID_WIDTH}
+        height={ID_HEIGHT}
+        defaultProps={{
+          locale: "id-ID",
+          language: "Indonesian",
+          scene01Props: {
+            locale: "id-ID",
+            language: "Indonesian",
+            backgroundZ: 0,
+            midgroundZ: 1,
+            textZ: 2,
+            foregroundZ: 3,
+            mapParallax: 0.35,
+            mountainParallax: 0.5,
+            plumeParallax: 0.75,
+            ringsParallax: 0.25,
+            textParallax: 0.35,
+            underlineParallax: 0.5,
+            copyPhraseOne: "Bayangkan sebuah gunung di Sumbawa",
+            copyPhraseTwo: "cuaca dunia",
+            sumbawaMapX: 0,
+            sumbawaMapY: 430,
+            sumbawaMapScale: 0.86,
+            sumbawaMapOpacity: 0.92,
+            mountainX: 0,
+            mountainY: 30,
+            mountainScale: 0.88,
+            strokeOffsetX: -16,
+            plumeY: -300,
+            plumeScale: 0.9,
+            plumeOpacity: 0.86,
+            plumeLayers: 2,
+            plumeParticleDensity: 0.55,
+            ringsY: -60,
+            ringsOpacity: 0.22,
+            phraseOneY: -560,
+            phraseTwoY: 600,
+            flickerStartFrame: 315,
+          },
+          scene02Props: {
+            locale: "id-ID",
+            language: "Indonesian",
+            backgroundZ: 0,
+            midgroundZ: 1,
+            textZ: 2,
+            foregroundZ: 3,
+            mapParallax: 0.45,
+            pinParallax: 0.6,
+            cardParallax: 1,
+            nameParallax: 0.3,
+            yearParallax: 0.5,
+            dateParallax: 0.55,
+            underlineParallax: 0.6,
+            copyName: "TAMBORA",
+            copyYear: "1815",
+            copyDate: "10 APRIL",
+            mapX: 0,
+            mapY: 40,
+            mapScale: 0.96,
+            mapRotation: -2,
+            mapOpacity: 0.96,
+            pinX: 110,
+            pinY: -80,
+            cardX: 0,
+            cardY: 500,
+            cardScale: 0.88,
+            cardRotation: -3,
+            yearY: 430,
+            dateY: 530,
+            flickerStartFrame: 350,
+          },
+          scene03Props: {
+            locale: "id-ID",
+            language: "Indonesian",
+            backgroundZ: 0,
+            midgroundZ: 1,
+            textZ: 2,
+            foregroundZ: 3,
+            scaleParallax: 0.3,
+            volcanoParallax: 0.5,
+            flowParallax: 0.7,
+            headlineParallax: 0.35,
+            chipParallax: 0.8,
+            copyHeadline: "VEI 7",
+            copyChip: "SKALA LEDAKAN VULKANIK",
+            scaleX: 280,
+            scaleY: -40,
+            headlineX: -230,
+            headlineY: -420,
+            headlineRotation: -4,
+            volcanoX: 0,
+            volcanoY: 110,
+            chipX: 170,
+            chipY: -340,
+            impactStartFrame: 78,
+          },
+          scene04Props: {
+            locale: "id-ID",
+            language: "Indonesian",
+            backgroundZ: 0,
+            midgroundZ: 1,
+            textZ: 2,
+            foregroundZ: 3,
+            tallParallax: 0.5,
+            craterParallax: 0.6,
+            bracketParallax: 0.4,
+            slashParallax: 0.8,
+            labelParallax: 0.35,
+            copyTall: "4.300 METER",
+            copyShortPrefix: "KURANG DARI",
+            copyShortNumber: "3.000 METER",
+            tallX: 0,
+            tallY: 200,
+            tallScale: 0.84,
+            craterX: 0,
+            craterY: 350,
+            craterScale: 0.86,
+            tallLabelY: -560,
+            shortPrefixY: 560,
+            shortNumberY: 650,
+            slashStartFrame: 185,
+          },
+          scene05Props: {
+            locale: "id-ID",
+            language: "Indonesian",
+            backgroundZ: 0,
+            midgroundZ: 1,
+            textZ: 2,
+            foregroundZ: 3,
+            settlementParallax: 0.5,
+            rowsParallax: 0.6,
+            dotsParallax: 0.65,
+            counterParallax: 0.3,
+            totalParallax: 0.4,
+            lineParallax: 0.7,
+            stripParallax: 0.85,
+            copyTotal: "LEBIH DARI 100.000",
+            settlementX: 0,
+            settlementY: 300,
+            settlementScale: 0.9,
+            settlementOpacity: 0.72,
+            counterY: -170,
+            totalY: 70,
+            stripY: 640,
+            dotsStartFrame: 245,
+            vignetteStartFrame: 290,
+          },
+          scene06Props: {
+            locale: "id-ID",
+            language: "Indonesian",
+            backgroundZ: 0,
+            midgroundZ: 1,
+            textZ: 2,
+            foregroundZ: 3,
+            globeParallax: 0.45,
+            ashParallax: 0.7,
+            calendarParallax: 0.95,
+            tempLineParallax: 1,
+            labelParallax: 0.3,
+            climateParallax: 0.4,
+            copyLabel: "BELAHAN BUMI UTARA",
+            copyClimate: "TAHUN TANPA MUSIM PANAS",
+            globeX: 0,
+            globeY: -50,
+            globeScale: 0.94,
+            globeOpacity: 0.94,
+            ashY: -260,
+            ashOpacity: 0.34,
+            calendarY: 420,
+            climateTextY: 650,
+            tempLineY: 590,
+            tempLineStartFrame: 280,
+          },
+          scene07Props: {
+            locale: "id-ID",
+            language: "Indonesian",
+            backgroundZ: 0,
+            midgroundZ: 1,
+            textZ: 2,
+            foregroundZ: 3,
+            mapParallax: 0.4,
+            arcParallax: 0.5,
+            locatorParallax: 0.6,
+            textParallax: 0.4,
+            copyLocal: "BENCANA LOKAL",
+            copyGlobal: "DAMPAK GLOBAL",
+            copyClosingLine1: "Di Sumbawa, sebuah gunung runtuh.",
+            copyClosingLine2: "Di dunia, cuaca dan kehidupan manusia ikut berubah.",
+            mapY: 0,
+            mapOpacity: 0.82,
+            localTextY: -400,
+            globalTextY: -250,
+            closingTextY: 250,
+            locatorX: -40,
+            locatorY: 150,
+            veilStartFrame: 130,
+            closingFadeStartFrame: 299,
+          },
+        } satisfies MasterVideoIdProps}
+      />
+
+      {/* ── Elon Musk (id-ID) dedicated scene compositions ──────────────── */}
+
+      <Composition
+        id="ElonMuskScene01Id"
+        component={ElonMuskScene01Id}
+        schema={ElonMuskScene01IdSchema}
+        durationInFrames={154}
+        fps={FPS}
+        width={ID_WIDTH}
+        height={ID_HEIGHT}
+        defaultProps={{
+          locale: "id-ID",
+          language: "Indonesian",
+          copyHeadline: "SEBERAPA KAYA",
+          copySub: "orang terkaya di dunia?",
+          startScale: 0.55,
+          pushScale: 0.65,
+          zoomScale: 1.7,
+          pushEndFrame: 46,
+          zoomEndFrame: 76,
+          detachFrame: 62,
+          settleFrame: 84,
+          frameFlyScale: 2.4,
+          skyX: 0,
+          skyY: 0,
+          skyXEnd: 0,
+          skyYEnd: 0,
+          skyWidth: 700,
+          skyHeight: 1200,
+          hqX: 0,
+          hqY: 145,
+          hqXEnd: 0,
+          hqYEnd: 250,
+          hqWidth: 780,
+          hqHeight: 520,
+          portraitX: 70,
+          portraitY: 120,
+          portraitXEnd: 120,
+          portraitYEnd: 510,
+          portraitWidth: 500,
+          portraitHeight: 643,
+          portraitBoil: 0.5,
+          frameX: 0,
+          frameY: 0,
+          frameXEnd: 0,
+          frameYEnd: 0,
+          frameWidth: 900,
+          frameHeight: 1200,
+          dioramaParallax: 0,
+          headlineY: -480,
+          subY: -240,
+          textParallax: 0.35,
+          headlineDelayInFrames: 62,
+          subDelayInFrames: 107,
+          ringOffsetY: 0,
+          ringWidth: 760,
+          ringHeight: 380,
+          ringRotation: -2,
+          ringStrokeWidth: 6,
+          ringStartFrame: 92,
+          ringDurationInFrames: 18,
+          ringOpacity: 0.9,
+          blurStartFrame: 54,
+          blurPeakFrame: 61,
+          blurEndFrame: 72,
+          blurMax: 9,
+          backgroundZ: 0,
+          midgroundZ: 1,
+          textZ: 2,
+          foregroundZ: 3,
+          film: {
+            grain: 0.1,
+            scanlines: true,
+            vignette: 0.4,
+            saturate: 0.86,
+            contrast: 1.08,
+            sepia: 0.16,
+            brightness: 0.95,
+            weave: 1,
+          },
+        } satisfies ElonMuskScene01IdProps}
+      />
+
+      <Composition
+        id="ElonMuskScene02Id"
+        component={ElonMuskScene02Id}
+        schema={ElonMuskScene02IdSchema}
+        durationInFrames={276}
+        fps={FPS}
+        width={ID_WIDTH}
+        height={ID_HEIGHT}
+        defaultProps={{
+          locale: "id-ID",
+          language: "Indonesian",
+          copyMiliar: "MILIAR +",
+          copyRupiah: "≈ 14.000 TRILIUN RUPIAH",
+          bossBgStartScale: 1.0,
+          bossBgEndScale: 1.08,
+          bossBgPushEndFrame: 200,
+          moneyDropY: 0,
+          moneyDropOpacity: 0.55,
+          moneyDropScale: 3,
+          counterY: 460,
+          counterFontSize: 170,
+          miliarY: 570,
+          miliarFontSize: 60,
+          miliarDelayInFrames: 147,
+          rupiahY: 700,
+          rupiahRotation: -2,
+          counterParallax: 0.4,
+          miliarParallax: 0.4,
+          rupiahParallax: 0.4,
+          counterStartFrame: 107,
+          rupiahDelayInFrames: 196,
+          backgroundZ: 0,
+          midgroundZ: 1,
+          textZ: 2,
+          foregroundZ: 3,
+          film: {
+            grain: 0.1,
+            scanlines: true,
+            vignette: 0.4,
+            saturate: 0.86,
+            contrast: 1.08,
+            sepia: 0.16,
+            brightness: 0.95,
+            weave: 1,
+          },
+        } satisfies ElonMuskScene02IdProps}
+      />
+
+      <Composition
+        id="ElonMuskScene03Id"
+        component={ElonMuskScene03Id}
+        schema={ElonMuskScene03IdSchema}
+        durationInFrames={211}
+        fps={FPS}
+        width={ID_WIDTH}
+        height={ID_HEIGHT}
+        defaultProps={{
+          locale: "id-ID",
+          language: "Indonesian",
+          copyDenied: "BUKAN UANG TUNAI",
+          copyHeadline: "NILAI SAHAM",
+          wallScale: 4.1,
+          characterX: 0,
+          characterY: 600,
+          characterScale: 2,
+          characterWidth: 600,
+          characterHeight: 994,
+          characterBoil: 0.5,
+          characterDelayInFrames: 0,
+          teslaLogoX: -300,
+          teslaLogoY: -240,
+          teslaLogoWidth: 280,
+          teslaLogoHeight: 93,
+          teslaLogoScale: 1.3,
+          carX: -200,
+          carY: -10,
+          carWidth: 480,
+          carHeight: 217,
+          carScale: 1.4,
+          teslaDelayInFrames: 35,
+          spacexLogoX: 350,
+          spacexLogoY: -240,
+          spacexLogoWidth: 280,
+          spacexLogoHeight: 93,
+          spacexLogoScale: 1.5,
+          rocketX: 210,
+          rocketY: -100,
+          rocketWidth: 300,
+          rocketHeight: 400,
+          rocketScale: 2,
+          spacexDelayInFrames: 65,
+          deniedY: -600,
+          headlineY: -520,
+          textParallax: 0.4,
+          slashParallax: 1,
+          slashDelayInFrames: 45,
+          headlineDelayInFrames: 151,
+          backgroundZ: 0,
+          midgroundZ: 1,
+          textZ: 2,
+          foregroundZ: 3,
+          film: {
+            grain: 0.1,
+            scanlines: true,
+            vignette: 0.4,
+            saturate: 0.86,
+            contrast: 1.08,
+            sepia: 0.16,
+            brightness: 0.95,
+            weave: 1,
+          },
+        } satisfies ElonMuskScene03IdProps}
+      />
+
+      <Composition
+        id="ElonMuskScene04Id"
+        component={ElonMuskScene04Id}
+        schema={ElonMuskScene04IdSchema}
+        durationInFrames={204}
+        fps={FPS}
+        width={ID_WIDTH}
+        height={ID_HEIGHT}
+        defaultProps={{
+          locale: "id-ID",
+          language: "Indonesian",
+          copyYear: "2026",
+          copyCaption: "MANUSIA PERTAMA",
+          copyHeadline: "1 TRILIUN DOLAR",
+          yearY: -740,
+          captionY: -670,
+          headlineY: -500,
+          lineY: -20,
+          yearParallax: 0.3,
+          captionParallax: 0.35,
+          headlineParallax: 0.4,
+          lineParallax: 0.5,
+          yearDelayInFrames: 17,
+          captionDelayInFrames: 39,
+          headlineDelayInFrames: 164,
+          yearFontSize: 44,
+          yearFontWeight: 600,
+          yearLetterSpacing: 4,
+          yearColor: "#C9821A",
+          captionFontSize: 30,
+          captionFontWeight: 700,
+          captionLetterSpacing: 6,
+          captionColor: "#7a6f55",
+          headlineFontSize: 150,
+          headlineFontWeight: 400,
+          headlineLetterSpacing: 1,
+          headlineColor: "#FFBE2E",
+          headlineMaxWidth: 820,
+          lineWidth: 640,
+          lineColor: "#FFBE2E",
+          highlightX: 0,
+          highlightY: -570,
+          highlightWidth: 760,
+          highlightHeight: 150,
+          highlightColor: "#000",
+          highlightOpacity: 0.85,
+          highlightRotation: -2,
+          highlightDelayInFrames: 164,
+          highlightDurationInFrames: 24,
+          wallScale: 4.1,
+          characterX: 0,
+          characterY: 600,
+          characterScale: 2,
+          characterWidth: 600,
+          characterHeight: 994,
+          characterBoil: 0.5,
+          robesBackX: 20,
+          robesBackY: 750,
+          robesBackWidth: 718,
+          robesBackHeight: 994,
+          robesBackScale: 1.7,
+          robesFrontX: 20,
+          robesFrontY: 750,
+          robesFrontWidth: 718,
+          robesFrontHeight: 994,
+          robesFrontScale: 1.7,
+          crownX: 10,
+          crownY: -330,
+          crownWidth: 240,
+          crownHeight: 196,
+          crownScale: 1.2,
+          robesDelayInFrames: 0,
+          crownDelayInFrames: 35,
+          backgroundZ: 0,
+          midgroundZ: 1,
+          textZ: 2,
+          foregroundZ: 3,
+          film: {
+            grain: 0.1,
+            scanlines: true,
+            vignette: 0.4,
+            saturate: 0.86,
+            contrast: 1.08,
+            sepia: 0.16,
+            brightness: 0.95,
+            weave: 1,
+          },
+        } satisfies ElonMuskScene04IdProps}
+      />
+
+      <Composition
+        id="ElonMuskScene05Id"
+        component={ElonMuskScene05Id}
+        schema={ElonMuskScene05IdSchema}
+        durationInFrames={257}
+        fps={FPS}
+        width={ID_WIDTH}
+        height={ID_HEIGHT}
+        defaultProps={{
+          locale: "id-ID",
+          language: "Indonesian",
+          copyCaption: "LEBIH BESAR DARI PENDAPATAN NEGARA",
+          copyLabel: "1 ORANG",
+          copyVerdict: "1 ORANG > 1 NEGARA",
+          verdictColor: "#16110D",
+          grainOpacity: 1,
+          grainScale: 1,
+          copyElon: "Elon Musk",
+          valueElon: 800,
+          copySweden: "Swedia",
+          valueSweden: 620,
+          copyBelgium: "Belgia",
+          valueBelgium: 660,
+          copyArgentina: "Argentina",
+          valueArgentina: 600,
+          copyUae: "UEA",
+          valueUae: 530,
+          copyDenmark: "Denmark",
+          valueDenmark: 410,
+          chartX: 0,
+          chartY: -420,
+          chartScale: 1,
+          barWidth: 600,
+          barHeight: 50,
+          barGap: 14,
+          labelWidth: 170,
+          chartFontSize: 35,
+          elonBarColor: "#FFBE2E",
+          countryBarColor: "#7a6f55",
+          labelColor: "#ffffff",
+          valueColor: "#ffffff",
+          chartOpacity: 1,
+          chartDelayInFrames: 56,
+          staggerFrames: 6,
+          chartDurationInFrames: 22,
+          characterX: 0,
+          characterY: 30,
+          characterScale: 1.7,
+          characterWidth: 860,
+          characterHeight: 1080,
+          characterBoil: 0.5,
+          characterOpacity: 1,
+          characterDelayInFrames: 0,
+          characterStrokeColor: "#FFA500",
+          characterStrokeWidth: 3,
+          captionY: -700,
+          labelY: 200,
+          verdictX: 150,
+          verdictY: 760,
+          ruleY: 840,
+          textParallax: 0.4,
+          captionDelayInFrames: 56,
+          labelDelayInFrames: 161,
+          verdictDelayInFrames: 208,
+          highlightX: 150,
+          highlightY: 760,
+          highlightWidth: 660,
+          highlightHeight: 90,
+          highlightColor: "#FFBE2E",
+          highlightOpacity: 0.85,
+          highlightRotation: -1,
+          highlightDelayInFrames: 208,
+          highlightDurationInFrames: 24,
+          backgroundZ: 0,
+          midgroundZ: 1,
+          textZ: 2,
+          foregroundZ: 3,
+          film: {
+            grain: 0.1,
+            scanlines: true,
+            vignette: 0.4,
+            saturate: 0.86,
+            contrast: 1.08,
+            sepia: 0.16,
+            brightness: 0.95,
+            weave: 1,
+          },
+        } satisfies ElonMuskScene05IdProps}
+      />
+
+      <Composition
+        id="ElonMuskScene06Id"
+        component={ElonMuskScene06Id}
+        schema={ElonMuskScene06IdSchema}
+        durationInFrames={192}
+        fps={FPS}
+        width={ID_WIDTH}
+        height={ID_HEIGHT}
+        defaultProps={{
+          locale: "id-ID",
+          language: "Indonesian",
+          copyNaik: "NAIK",
+          copyTurun: "TURUN",
+          copyCaption: "MENGIKUTI PERGERAKAN HARGA SAHAM",
+          grainOpacity: 1,
+          grainScale: 1,
+          chartX: 0,
+          chartY: -420,
+          chartScale: 1,
+          chartWidth: 920,
+          chartHeight: 520,
+          chartCandles: 24,
+          chartUpColor: "#2e7d32",
+          chartDownColor: "#E04329",
+          chartWickWidth: 2,
+          chartOpacity: 1,
+          chartStartFrame: 28,
+          chartStaggerFrames: 3,
+          chartDurationInFrames: 14,
+          floodStartFrame: 165,
+          floodMaxOpacity: 0.3,
+          floodParallax: 0.5,
+          characterX: 0,
+          characterY: 30,
+          characterScale: 1.7,
+          characterWidth: 860,
+          characterHeight: 1080,
+          characterBoil: 0.5,
+          characterOpacity: 1,
+          characterDelayInFrames: 0,
+          characterStrokeColor: "#FFA500",
+          characterStrokeWidth: 3,
+          counterX: 320,
+          counterY: -60,
+          counterScale: 1,
+          counterFrom: 800,
+          counterStepUp: 25,
+          counterStepDown: 30,
+          counterPrefix: "$",
+          counterSuffix: " M",
+          counterFontSize: 120,
+          counterColor: "#FFBE2E",
+          headlineY: 660,
+          captionY: -700,
+          textParallax: 0.4,
+          headlineDelayInFrames: 165,
+          captionDelayInFrames: 126,
+          backgroundZ: 0,
+          midgroundZ: 1,
+          textZ: 2,
+          foregroundZ: 3,
+          film: {
+            grain: 0.1,
+            scanlines: true,
+            vignette: 0.4,
+            saturate: 0.86,
+            contrast: 1.08,
+            sepia: 0.16,
+            brightness: 0.95,
+            weave: 1,
+          },
+        } satisfies ElonMuskScene06IdProps}
+      />
+
+      <Composition
+        id="ElonMuskScene07Id"
+        component={ElonMuskScene07Id}
+        schema={ElonMuskScene07IdSchema}
+        durationInFrames={183}
+        fps={FPS}
+        width={ID_WIDTH}
+        height={ID_HEIGHT}
+        defaultProps={{
+          locale: "id-ID",
+          language: "Indonesian",
+          copyLead: "Jadi Seberapa Kaya",
+          copyQuestion: "ELON MUSK?",
+          copyAnswer: "LEBIH KAYA",
+          copySub: "DARI YANG KITA BAYANGKAN",
+          earthStartScale: 3,
+          earthEndScale: 1.35,
+          earthScaleEndFrame: 55,
+          characterX: 0,
+          characterY: 250,
+          characterScale: 1.4,
+          characterWidth: 560,
+          characterHeight: 994,
+          characterBoil: 0.5,
+          characterOpacity: 0.95,
+          characterDelayInFrames: 55,
+          leadY: -720,
+          questionY: -640,
+          answerY: 500,
+          subY: 560,
+          leadColor: "#CDBF9F",
+          questionColor: "#F1E8D2",
+          answerColor: "#FFBE2E",
+          subColor: "#E8DCC0",
+          textParallax: 0.4,
+          leadDelayInFrames: 28,
+          questionDelayInFrames: 48,
+          answerDelayInFrames: 113,
+          subDelayInFrames: 132,
+          fadeToBlackStartFrame: 177,
+          backgroundZ: 0,
+          midgroundZ: 1,
+          textZ: 2,
+          foregroundZ: 3,
+          film: {
+            grain: 0.1,
+            scanlines: true,
+            vignette: 0.4,
+            saturate: 0.86,
+            contrast: 1.08,
+            sepia: 0.16,
+            brightness: 0.95,
+            weave: 1,
+          },
+        } satisfies ElonMuskScene07IdProps}
+      />
+
+      {/* Elon Musk master timeline — hard cuts, baked VO, 1477 frames. */}
+      <Composition
+        id="ElonMuskMasterId"
+        component={ElonMuskMasterId}
+        durationInFrames={ELON_MASTER_ID_DURATION_IN_FRAMES}
+        fps={FPS}
+        width={ID_WIDTH}
+        height={ID_HEIGHT}
+        defaultProps={{
+          locale: "id-ID",
+          language: "Indonesian",
+          scene01Props: {
+            locale: "id-ID",
+            language: "Indonesian",
+            copyHeadline: "SEBERAPA KAYA",
+            copySub: "orang terkaya di dunia?",
+            startScale: 0.55,
+            pushScale: 0.65,
+            zoomScale: 1.7,
+            pushEndFrame: 46,
+            zoomEndFrame: 76,
+            detachFrame: 62,
+            settleFrame: 84,
+            frameFlyScale: 2.4,
+            skyX: 0,
+            skyY: 0,
+            skyXEnd: 0,
+            skyYEnd: 0,
+            skyWidth: 700,
+            skyHeight: 1200,
+            hqX: 0,
+            hqY: 145,
+            hqXEnd: 0,
+            hqYEnd: 250,
+            hqWidth: 780,
+            hqHeight: 520,
+            portraitX: 70,
+            portraitY: 120,
+            portraitXEnd: 120,
+            portraitYEnd: 510,
+            portraitWidth: 500,
+            portraitHeight: 643,
+            portraitBoil: 0.5,
+            frameX: 0,
+            frameY: 0,
+            frameXEnd: 0,
+            frameYEnd: 0,
+            frameWidth: 900,
+            frameHeight: 1200,
+            dioramaParallax: 0,
+            headlineY: -480,
+            subY: -240,
+            textParallax: 0.35,
+            headlineDelayInFrames: 62,
+            subDelayInFrames: 107,
+            ringOffsetY: 0,
+            ringWidth: 760,
+            ringHeight: 380,
+            ringRotation: -2,
+            ringStrokeWidth: 6,
+            ringStartFrame: 92,
+            ringDurationInFrames: 18,
+            ringOpacity: 0.9,
+            blurStartFrame: 54,
+            blurPeakFrame: 61,
+            blurEndFrame: 72,
+            blurMax: 9,
+            backgroundZ: 0,
+            midgroundZ: 1,
+            textZ: 2,
+            foregroundZ: 3,
+          },
+          scene02Props: {
+            locale: "id-ID",
+            language: "Indonesian",
+            copyMiliar: "MILIAR +",
+            copyRupiah: "≈ 14.000 TRILIUN RUPIAH",
+            bossBgStartScale: 1.0,
+            bossBgEndScale: 1.08,
+            bossBgPushEndFrame: 200,
+            moneyDropY: 0,
+            moneyDropOpacity: 0.55,
+            moneyDropScale: 3,
+            counterY: 460,
+            counterFontSize: 170,
+            miliarY: 570,
+            miliarFontSize: 60,
+            miliarDelayInFrames: 147,
+            rupiahY: 700,
+            rupiahRotation: -2,
+            counterParallax: 0.4,
+            miliarParallax: 0.4,
+            rupiahParallax: 0.4,
+            counterStartFrame: 107,
+            rupiahDelayInFrames: 196,
+            backgroundZ: 0,
+            midgroundZ: 1,
+            textZ: 2,
+            foregroundZ: 3,
+          },
+          scene03Props: {
+            locale: "id-ID",
+            language: "Indonesian",
+            copyDenied: "BUKAN UANG TUNAI",
+            copyHeadline: "NILAI SAHAM",
+            wallScale: 4.1,
+            characterX: 0,
+            characterY: 600,
+            characterScale: 2,
+            characterWidth: 600,
+            characterHeight: 994,
+            characterBoil: 0.5,
+            characterDelayInFrames: 0,
+            teslaLogoX: -300,
+            teslaLogoY: -240,
+            teslaLogoWidth: 280,
+            teslaLogoHeight: 93,
+            teslaLogoScale: 1.3,
+            carX: -200,
+            carY: -10,
+            carWidth: 480,
+            carHeight: 217,
+            carScale: 1.4,
+            teslaDelayInFrames: 35,
+            spacexLogoX: 350,
+            spacexLogoY: -240,
+            spacexLogoWidth: 280,
+            spacexLogoHeight: 93,
+            spacexLogoScale: 1.5,
+            rocketX: 210,
+            rocketY: -100,
+            rocketWidth: 300,
+            rocketHeight: 400,
+            rocketScale: 2,
+            spacexDelayInFrames: 65,
+            deniedY: -600,
+            headlineY: -520,
+            textParallax: 0.4,
+            slashParallax: 1,
+            slashDelayInFrames: 45,
+            headlineDelayInFrames: 151,
+            backgroundZ: 0,
+            midgroundZ: 1,
+            textZ: 2,
+            foregroundZ: 3,
+          },
+          scene04Props: {
+            locale: "id-ID",
+            language: "Indonesian",
+            copyYear: "2026",
+            copyCaption: "MANUSIA PERTAMA",
+            copyHeadline: "1 TRILIUN DOLAR",
+            yearY: -740,
+            captionY: -670,
+            headlineY: -500,
+            lineY: -20,
+            yearParallax: 0.3,
+            captionParallax: 0.35,
+            headlineParallax: 0.4,
+            lineParallax: 0.5,
+            yearDelayInFrames: 17,
+            captionDelayInFrames: 39,
+            headlineDelayInFrames: 164,
+            yearFontSize: 44,
+            yearFontWeight: 600,
+            yearLetterSpacing: 4,
+            yearColor: "#C9821A",
+            captionFontSize: 30,
+            captionFontWeight: 700,
+            captionLetterSpacing: 6,
+            captionColor: "#7a6f55",
+            headlineFontSize: 150,
+            headlineFontWeight: 400,
+            headlineLetterSpacing: 1,
+            headlineColor: "#FFBE2E",
+            headlineMaxWidth: 820,
+            lineWidth: 640,
+            lineColor: "#FFBE2E",
+            highlightX: 0,
+            highlightY: -570,
+            highlightWidth: 760,
+            highlightHeight: 150,
+            highlightColor: "#000",
+            highlightOpacity: 0.85,
+            highlightRotation: -2,
+            highlightDelayInFrames: 164,
+            highlightDurationInFrames: 24,
+            wallScale: 4.1,
+            characterX: 0,
+            characterY: 600,
+            characterScale: 2,
+            characterWidth: 600,
+            characterHeight: 994,
+            characterBoil: 0.5,
+            robesBackX: 20,
+            robesBackY: 750,
+            robesBackWidth: 718,
+            robesBackHeight: 994,
+            robesBackScale: 1.7,
+            robesFrontX: 20,
+            robesFrontY: 750,
+            robesFrontWidth: 718,
+            robesFrontHeight: 994,
+            robesFrontScale: 1.7,
+            crownX: 10,
+            crownY: -330,
+            crownWidth: 240,
+            crownHeight: 196,
+            crownScale: 1.2,
+            robesDelayInFrames: 0,
+            crownDelayInFrames: 35,
+            backgroundZ: 0,
+            midgroundZ: 1,
+            textZ: 2,
+            foregroundZ: 3,
+          },
+          scene05Props: {
+            locale: "id-ID",
+            language: "Indonesian",
+            copyCaption: "LEBIH BESAR DARI PENDAPATAN NEGARA",
+            copyLabel: "1 ORANG",
+            copyVerdict: "1 ORANG > 1 NEGARA",
+            verdictColor: "#16110D",
+            grainOpacity: 1,
+            grainScale: 1,
+            copyElon: "Elon Musk",
+            valueElon: 800,
+            copySweden: "Swedia",
+            valueSweden: 620,
+            copyBelgium: "Belgia",
+            valueBelgium: 660,
+            copyArgentina: "Argentina",
+            valueArgentina: 600,
+            copyUae: "UEA",
+            valueUae: 530,
+            copyDenmark: "Denmark",
+            valueDenmark: 410,
+            chartX: 0,
+            chartY: -420,
+            chartScale: 1,
+            barWidth: 600,
+            barHeight: 50,
+            barGap: 14,
+            labelWidth: 170,
+            chartFontSize: 35,
+            elonBarColor: "#FFBE2E",
+            countryBarColor: "#7a6f55",
+            labelColor: "#ffffff",
+            valueColor: "#ffffff",
+            chartOpacity: 1,
+            chartDelayInFrames: 56,
+            staggerFrames: 6,
+            chartDurationInFrames: 22,
+            characterX: 0,
+            characterY: 30,
+            characterScale: 1.7,
+            characterWidth: 860,
+            characterHeight: 1080,
+            characterBoil: 0.5,
+            characterOpacity: 1,
+            characterDelayInFrames: 0,
+            characterStrokeColor: "#FFA500",
+            characterStrokeWidth: 3,
+            captionY: -700,
+            labelY: 200,
+            verdictX: 150,
+            verdictY: 760,
+            ruleY: 840,
+            textParallax: 0.4,
+            captionDelayInFrames: 56,
+            labelDelayInFrames: 161,
+            verdictDelayInFrames: 208,
+            highlightX: 150,
+            highlightY: 760,
+            highlightWidth: 660,
+            highlightHeight: 90,
+            highlightColor: "#FFBE2E",
+            highlightOpacity: 0.85,
+            highlightRotation: -1,
+            highlightDelayInFrames: 208,
+            highlightDurationInFrames: 24,
+            backgroundZ: 0,
+            midgroundZ: 1,
+            textZ: 2,
+            foregroundZ: 3,
+          },
+          scene06Props: {
+            locale: "id-ID",
+            language: "Indonesian",
+            copyNaik: "NAIK",
+            copyTurun: "TURUN",
+            copyCaption: "MENGIKUTI PERGERAKAN HARGA SAHAM",
+            grainOpacity: 1,
+            grainScale: 1,
+            chartX: 0,
+            chartY: -420,
+            chartScale: 1,
+            chartWidth: 920,
+            chartHeight: 520,
+            chartCandles: 24,
+            chartUpColor: "#2e7d32",
+            chartDownColor: "#E04329",
+            chartWickWidth: 2,
+            chartOpacity: 1,
+            chartStartFrame: 28,
+            chartStaggerFrames: 3,
+            chartDurationInFrames: 14,
+            floodStartFrame: 165,
+            floodMaxOpacity: 0.3,
+            floodParallax: 0.5,
+            characterX: 0,
+            characterY: 30,
+            characterScale: 1.7,
+            characterWidth: 860,
+            characterHeight: 1080,
+            characterBoil: 0.5,
+            characterOpacity: 1,
+            characterDelayInFrames: 0,
+            characterStrokeColor: "#FFA500",
+            characterStrokeWidth: 3,
+            counterX: 320,
+            counterY: -60,
+            counterScale: 1,
+            counterFrom: 800,
+            counterStepUp: 25,
+            counterStepDown: 30,
+            counterPrefix: "$",
+            counterSuffix: " M",
+            counterFontSize: 120,
+            counterColor: "#FFBE2E",
+            headlineY: 660,
+            captionY: -700,
+            textParallax: 0.4,
+            headlineDelayInFrames: 165,
+            captionDelayInFrames: 126,
+            backgroundZ: 0,
+            midgroundZ: 1,
+            textZ: 2,
+            foregroundZ: 3,
+          },
+          scene07Props: {
+            locale: "id-ID",
+            language: "Indonesian",
+            copyLead: "Jadi Seberapa Kaya",
+            copyQuestion: "ELON MUSK?",
+            copyAnswer: "LEBIH KAYA",
+            copySub: "DARI YANG KITA BAYANGKAN",
+            earthStartScale: 3,
+            earthEndScale: 1.35,
+            earthScaleEndFrame: 55,
+            characterX: 0,
+            characterY: 250,
+            characterScale: 1.4,
+            characterWidth: 560,
+            characterHeight: 994,
+            characterBoil: 0.5,
+            characterOpacity: 0.95,
+            characterDelayInFrames: 55,
+            leadY: -720,
+            questionY: -640,
+            answerY: 500,
+            subY: 560,
+            leadColor: "#CDBF9F",
+            questionColor: "#F1E8D2",
+            answerColor: "#FFBE2E",
+            subColor: "#E8DCC0",
+            textParallax: 0.4,
+            leadDelayInFrames: 28,
+            questionDelayInFrames: 48,
+            answerDelayInFrames: 113,
+            subDelayInFrames: 132,
+            fadeToBlackStartFrame: 177,
+            backgroundZ: 0,
+            midgroundZ: 1,
+            textZ: 2,
+            foregroundZ: 3,
+          },
+        } satisfies ElonMuskMasterIdProps}
+      />
+    </>
+  );
 };

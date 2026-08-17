@@ -1,0 +1,166 @@
+{
+  "manifestVersion": 1,
+  "scriptVersion": 1,
+  "language": "Indonesian",
+  "locale": "id-ID",
+  "transcriptionLanguage": "id",
+  "audio": {
+    "src": "content/tambora/id-ID/voiceover.mp3",
+    "durationSeconds": 80.1175,
+    "durationInFrames": 2404,
+    "fps": 30,
+    "sampleRate": 44100,
+    "channels": 1,
+    "codec": "mp3"
+  },
+  "transcription": {
+    "engine": "openai-whisper",
+    "model": "tiny",
+    "wordLevelAvailable": true,
+    "wordLevelEvidence": "Whisper word timestamps were available, but Indonesian proper names and spoken numbers were normalized against the approved script and marked with confidence notes."
+  },
+  "transcript": "Bayangkan sebuah gunung di Sumbawa yang, dalam satu letusan, mengubah bukan hanya lanskap Indonesia, tetapi juga meninggalkan jejak pada cuaca dunia. Gunung itu adalah Tambora. Pada April 1815, letusannya mencapai puncak pada 10 April—salah satu letusan gunung berapi terbesar yang pernah tercatat. Ledakan ini masuk kategori VEI 7. Abu dan material vulkanik terlontar sangat tinggi, sementara aliran piroklastik menghancurkan wilayah di sekitar gunung. Sebelum letusan, Tambora diperkirakan setinggi sekitar 4.300 meter. Setelah puncaknya runtuh, ketinggiannya tinggal kurang dari 3.000 meter. Korban langsung diperkirakan sekitar sebelas ribu jiwa. Kelaparan dan kekurangan pangan setelahnya membuat total korban diperkirakan melampaui seratus ribu. Partikel vulkanik di atmosfer mendinginkan belahan Bumi Utara. Tahun 1816 kemudian dikenal sebagai Tahun Tanpa Musim Panas, ditandai gagal panen dan cuaca ekstrem. Tambora membuktikan bahwa bencana lokal bisa berdampak global. Di Sumbawa, sebuah gunung runtuh. Di dunia, cuaca dan kehidupan manusia ikut berubah.",
+  "beats": [
+    {
+      "id": 1,
+      "scriptText": "Bayangkan sebuah gunung di Sumbawa yang, dalam satu letusan, mengubah bukan hanya lanskap Indonesia, tetapi juga meninggalkan jejak pada cuaca dunia.",
+      "spokenText": "Bayangkan sebuah gunung di Sumbawa yang, dalam satu letusan, mengubah bukan hanya lanskap Indonesia, tetapi juga meninggalkan jejak pada cuaca dunia.",
+      "startSeconds": 0,
+      "endSeconds": 10.76,
+      "speechStartSeconds": 0,
+      "speechEndSeconds": 9.92,
+      "startFrame": 0,
+      "endFrame": 323,
+      "anchorWords": [
+        { "text": "Sumbawa", "startSeconds": 1.78, "endSeconds": 2.54, "startFrame": 53, "endFrame": 76, "confidence": 0.66, "observedText": "disumbawa" },
+        { "text": "cuaca", "startSeconds": 8.76, "endSeconds": 9.18, "startFrame": 263, "endFrame": 275, "confidence": 0.47 },
+        { "text": "dunia", "startSeconds": 9.18, "endSeconds": 9.92, "startFrame": 275, "endFrame": 298, "confidence": 0.98 }
+      ],
+      "confidence": 0.84,
+      "notes": ["Whisper heard an English-like pronunciation of 'lanskap' as 'landscape'; semantic alignment is clear."]
+    },
+    {
+      "id": 2,
+      "scriptText": "Gunung itu adalah Tambora. Pada April 1815, letusannya mencapai puncak pada 10 April—salah satu letusan gunung berapi terbesar yang pernah tercatat.",
+      "spokenText": "Gunung itu adalah Tambora. Pada April 1815, letusannya mencapai puncak pada 10 April, salah satu letusan gunung berapi terbesar yang pernah tercatat.",
+      "startSeconds": 10.76,
+      "endSeconds": 22.84,
+      "speechStartSeconds": 10.76,
+      "speechEndSeconds": 22.84,
+      "startFrame": 323,
+      "endFrame": 685,
+      "anchorWords": [
+        { "text": "Tambora", "startSeconds": 11.84, "endSeconds": 12.78, "startFrame": 355, "endFrame": 383, "confidence": 0.60, "observedText": "tamburah" },
+        { "text": "1815", "startSeconds": 13.60, "endSeconds": 15.86, "startFrame": 408, "endFrame": 476, "confidence": 0.54, "observedText": "aprias ribudelapan ratus lima belas" },
+        { "text": "10 April", "startSeconds": 17.78, "endSeconds": 18.96, "startFrame": 533, "endFrame": 569, "confidence": 0.64, "observedText": "suppuluh aprioh" }
+      ],
+      "confidence": 0.78,
+      "notes": ["Proper-name and date transcription is imperfect in the small model; timing was aligned to the expected spoken phrases."]
+    },
+    {
+      "id": 3,
+      "scriptText": "Ledakan ini masuk kategori VEI 7. Abu dan material vulkanik terlontar sangat tinggi, sementara aliran piroklastik menghancurkan wilayah di sekitar gunung.",
+      "spokenText": "Ledakan ini masuk kategori VEI 7, abu dan material vulkanik terlontar sangat tinggi, sementara aliran piroklastik menghancurkan wilayah di sekitar gunung.",
+      "startSeconds": 22.84,
+      "endSeconds": 34.76,
+      "speechStartSeconds": 22.84,
+      "speechEndSeconds": 33.90,
+      "startFrame": 685,
+      "endFrame": 1043,
+      "anchorWords": [
+        { "text": "VEI 7", "startSeconds": 24.28, "endSeconds": 26.14, "startFrame": 728, "endFrame": 784, "confidence": 0.45, "observedText": "masuka tegorif AI tuju" },
+        { "text": "aliran piroklastik", "startSeconds": 30.26, "endSeconds": 31.72, "startFrame": 908, "endFrame": 952, "confidence": 0.58, "observedText": "sementara aliran peroklastik" }
+      ],
+      "confidence": 0.80,
+      "notes": ["The sentence boundary is clear; VEI terminology has low automatic confidence and should be checked by ear before visual emphasis."]
+    },
+    {
+      "id": 4,
+      "scriptText": "Sebelum letusan, Tambora diperkirakan setinggi sekitar 4.300 meter. Setelah puncaknya runtuh, ketinggiannya tinggal kurang dari 3.000 meter.",
+      "spokenText": "Sebelum letusan, Tambora diperkirakan setinggi sekitar 4.300 meter. Setelah puncaknya runtuh, ketinggiannya tinggal kurang dari 3.000 meter.",
+      "startSeconds": 34.76,
+      "endSeconds": 44.72,
+      "speechStartSeconds": 34.76,
+      "speechEndSeconds": 44.72,
+      "startFrame": 1043,
+      "endFrame": 1342,
+      "anchorWords": [
+        { "text": "4.300 meter", "startSeconds": 37.96, "endSeconds": 39.56, "startFrame": 1139, "endFrame": 1187, "confidence": 0.57, "observedText": "empat ribu 30 meter" },
+        { "text": "kurang dari 3.000 meter", "startSeconds": 43.12, "endSeconds": 44.72, "startFrame": 1294, "endFrame": 1342, "confidence": 0.68, "observedText": "kurang dari 30 meter" }
+      ],
+      "confidence": 0.76,
+      "notes": ["The model dropped the thousands marker in the second number; use the approved script as the canonical text and verify the recording before animating the number."]
+    },
+    {
+      "id": 5,
+      "scriptText": "Korban langsung diperkirakan sekitar sebelas ribu jiwa. Kelaparan dan kekurangan pangan setelahnya membuat total korban diperkirakan melampaui seratus ribu.",
+      "spokenText": "Korban langsung diperkirakan sekitar sebelas ribu jiwa. Kelaparan dan kekurangan pangan setelahnya membuat total korban diperkirakan melampaui seratus ribu.",
+      "startSeconds": 44.72,
+      "endSeconds": 56.04,
+      "speechStartSeconds": 44.72,
+      "speechEndSeconds": 55.08,
+      "startFrame": 1342,
+      "endFrame": 1681,
+      "anchorWords": [
+        { "text": "sebelas ribu", "startSeconds": 47.22, "endSeconds": 47.98, "startFrame": 1417, "endFrame": 1439, "confidence": 0.73 },
+        { "text": "seratus ribu", "startSeconds": 53.52, "endSeconds": 55.08, "startFrame": 1606, "endFrame": 1652, "confidence": 0.83, "observedText": "melampauis ratus ribu" }
+      ],
+      "confidence": 0.88,
+      "notes": []
+    },
+    {
+      "id": 6,
+      "scriptText": "Partikel vulkanik di atmosfer mendinginkan belahan Bumi Utara. Tahun 1816 kemudian dikenal sebagai Tahun Tanpa Musim Panas, ditandai gagal panen dan cuaca ekstrem.",
+      "spokenText": "Partikel vulkanik di atmosfer mendinginkan belahan Bumi Utara. Tahun 1816 kemudian dikenal sebagai Tahun Tanpa Musim Panas, ditandai gagal panen dan cuaca ekstrem.",
+      "startSeconds": 56.04,
+      "endSeconds": 69.44,
+      "speechStartSeconds": 56.04,
+      "speechEndSeconds": 68.32,
+      "startFrame": 1681,
+      "endFrame": 2083,
+      "anchorWords": [
+        { "text": "belahan Bumi Utara", "startSeconds": 58.32, "endSeconds": 59.66, "startFrame": 1750, "endFrame": 1790, "confidence": 0.76 },
+        { "text": "Tahun Tanpa Musim Panas", "startSeconds": 60.32, "endSeconds": 65.54, "startFrame": 1810, "endFrame": 1966, "confidence": 0.55, "observedText": "tahun 17.6 belas ... tahun tanpa musimpanas" }
+      ],
+      "confidence": 0.82,
+      "notes": ["The year 1816 was transcribed poorly by the small model; use the approved script and verify the spoken number before timing a year-specific graphic."]
+    },
+    {
+      "id": 7,
+      "scriptText": "Tambora membuktikan bahwa bencana lokal bisa berdampak global. Di Sumbawa, sebuah gunung runtuh. Di dunia, cuaca dan kehidupan manusia ikut berubah.",
+      "spokenText": "Tambora membuktikan bahwa bencana lokal bisa berdampak global. Di Sumbawa, sebuah gunung runtuh. Di dunia, cuaca dan kehidupan manusia ikut berubah.",
+      "startSeconds": 69.44,
+      "endSeconds": 80.1175,
+      "speechStartSeconds": 69.44,
+      "speechEndSeconds": 79.96,
+      "startFrame": 2083,
+      "endFrame": 2404,
+      "anchorWords": [
+        { "text": "dampak global", "startSeconds": 72.06, "endSeconds": 73.12, "startFrame": 2162, "endFrame": 2194, "confidence": 0.70 },
+        { "text": "Sumbawa", "startSeconds": 73.12, "endSeconds": 74.56, "startFrame": 2194, "endFrame": 2237, "confidence": 0.55, "observedText": "sungbahwa" },
+        { "text": "kehidupan manusia", "startSeconds": 77.94, "endSeconds": 79.12, "startFrame": 2338, "endFrame": 2374, "confidence": 0.95 }
+      ],
+      "confidence": 0.86,
+      "notes": ["The valid closing ends at approximately 79.96s; the remaining 0.16s is silence/tail. A larger-model pass hallucinated repeated words beyond the actual audio duration, which were discarded."]
+    }
+  ],
+  "gaps": [
+    { "startSeconds": 9.92, "endSeconds": 10.76, "startFrame": 298, "endFrame": 323, "type": "pause" },
+    { "startSeconds": 33.90, "endSeconds": 34.76, "startFrame": 1017, "endFrame": 1043, "type": "pause" },
+    { "startSeconds": 55.08, "endSeconds": 56.04, "startFrame": 1652, "endFrame": 1681, "type": "pause" },
+    { "startSeconds": 68.32, "endSeconds": 69.44, "startFrame": 2050, "endFrame": 2083, "type": "pause" },
+    { "startSeconds": 79.96, "endSeconds": 80.1175, "startFrame": 2399, "endFrame": 2404, "type": "tail" }
+  ],
+  "mismatches": [
+    {
+      "type": "duration",
+      "severity": "warning",
+      "message": "The recording is 80.1175 seconds, exceeding the approved script estimate of 45–60 seconds. Use the recording as the timing source or re-record for the target duration."
+    }
+  ],
+  "warnings": [
+    "The small Whisper model produced low-confidence spellings for Tambora, Sumbawa, VEI 7, dates, and large numbers; anchor timings are evidence, while the approved script remains canonical for text.",
+    "The voiceover is semantically aligned to all seven approved beats through the valid closing at 79.96 seconds.",
+    "No confirmed additional spoken beat was included after the closing; hallucinated repetitions beyond the 80.1175-second file duration were discarded."
+  ]
+}
